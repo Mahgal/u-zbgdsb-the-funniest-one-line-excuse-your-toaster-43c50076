@@ -73,6 +73,13 @@ def audit(text):
     punch_at = text.find("matched your energy")
     if punch_at < len(text) // 2:
         problems.append("punchline must sit in the back half")
+    # Second pass: first person is the whole premise. The toaster
+    # must accuse in second person and confess in first, and the
+    # grudge needs its date so the neglect is measured, not vague.
+    if "2019" not in text or text.count("my ") < 1:
+        problems.append("dated grudge, first-person toaster")
+    if text.count("you ") + text.count("your ") < 3:
+        problems.append("the owner must be accused throughout")
     lowered = text.lower()
     for banned in ("accident", "sorry", "malfunction"):
         if banned in lowered:
